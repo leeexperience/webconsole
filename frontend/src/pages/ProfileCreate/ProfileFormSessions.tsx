@@ -15,6 +15,7 @@ import { toHex } from "../../lib/utils";
 import FormChargingConfig from "./FormCharingConfig";
 import FormFlowRule from "./FormFlowRule";
 import FormUpSecurity from "./FormUpSecurity";
+import FormFramedRoute from "./FormFramedRoute";
 import { Controller, useFieldArray } from "react-hook-form";
 import { defaultDnnConfig, defaultSnssaiConfiguration } from "../../lib/dtos/profile";
 import { useState } from "react";
@@ -222,6 +223,8 @@ export default function ProfileFormSessions() {
                         </TableRow>
                       </TableBody>
                     </Table>
+
+                    <FormFramedRoute snssaiIndex={index} dnn={dnn} />
 
                     <FormFlowRule
                       snssaiIndex={index}

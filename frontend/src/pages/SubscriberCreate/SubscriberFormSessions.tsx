@@ -16,6 +16,7 @@ import { toHex } from "../../lib/utils";
 import FormChargingConfig from "./FormCharingConfig";
 import FormFlowRule from "./FormFlowRule";
 import FormUpSecurity from "./FormUpSecurity";
+import FormFramedRoute from "./FormFramedRoute";
 import axios from "../../axios";
 import { Controller, useFieldArray } from "react-hook-form";
 import { defaultDnnConfig, defaultSnssaiConfiguration } from "../../lib/dtos/subscription";
@@ -328,6 +329,8 @@ export default function SubscriberFormSessions() {
                         </TableRow>
                       </TableBody>
                     </Table>
+
+                    <FormFramedRoute snssaiIndex={index} dnn={dnn} />
 
                     <FormFlowRule
                       snssaiIndex={index}

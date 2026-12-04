@@ -12,6 +12,12 @@ import {
   UpSecurity,
 } from "../../api";
 import { DEFAULT_5QI } from "../const";
+import {
+  buildIpv4FrameRouteList,
+  ipv4FrameRouteListDTOSchema,
+  parseIpv4FrameRouteList,
+  type FrameRouteDTO,
+} from "./framed-route";
 
 export const subscriberAuthDTOSchema = z.object({
   authenticationManagementField: z.string().regex(/^[A-Fa-f0-9]{4}$/), // 16 bit hex string
@@ -99,7 +105,8 @@ export const DnnConfigurationDTOSchema = z.object({
   enableStaticIpv4Address: z.boolean(),
   staticIpv4Address: z.string().optional(),
   flowRules: z.array(flowRulesDTOSchema),
-  upSecurity: upSecurityDTOSchema.optional(), 
+  upSecurity: upSecurityDTOSchema.optional(),
+  ipv4FrameRouteList: ipv4FrameRouteListDTOSchema,
 })
 
 interface DnnConfigurationDTO {
@@ -109,6 +116,7 @@ interface DnnConfigurationDTO {
   staticIpv4Address?: string;
   flowRules: FlowRulesDTO[];
   upSecurity?: UpSecurityDTO;
+  ipv4FrameRouteList?: FrameRouteDTO[];
 }
 
 
@@ -368,6 +376,7 @@ class SubscriptionMapperImpl implements SubscriptionMapper {
               staticIpv4Address: value.staticIpAddress?.[0]?.ipv4Addr ?? "",
               flowRules: this.parseDnnFlowRules(s.singleNssai, key, subscription),
               upSecurity: value.upSecurity,
+              ipv4FrameRouteList: parseIpv4FrameRouteList(value.ipv4FrameRouteList),
             } satisfies DnnConfigurationDTO,
           ]),
         ),
@@ -521,6 +530,7 @@ class SubscriptionMapperImpl implements SubscriptionMapper {
       sessionAmbr: this.buildSubscriberAmbr(data.sessionAmbr),
       staticIpAddress: data.enableStaticIpv4Address ? [{ ipv4Addr: data.staticIpv4Address }] : [],
       upSecurity: this.buildUpSecurity(data.upSecurity),
+      ipv4FrameRouteList: buildIpv4FrameRouteList(data.ipv4FrameRouteList),
     };
   }
 
@@ -572,6 +582,7 @@ export const defaultSubscriptionDTO = (): SubscriptionDTO => ({
             downlink: "1000 Mbps",
           },
           staticIpv4Address: "",
+          ipv4FrameRouteList: [],
           flowRules: [
             {
               filter: "1.1.1.1/32",
@@ -610,6 +621,7 @@ export const defaultSubscriptionDTO = (): SubscriptionDTO => ({
             downlink: "1000 Mbps",
           },
           staticIpv4Address: "",
+          ipv4FrameRouteList: [],
           flowRules: [
             {
               filter: "1.1.1.1/32",
@@ -655,6 +667,7 @@ export const defaultDnnConfig = (): DnnConfigurationDTO => ({
   staticIpv4Address: "",
   flowRules: [defaultFlowRule()],
   upSecurity: undefined,
+  ipv4FrameRouteList: [],
 });
 
 export const defaultFlowRule = (): FlowRulesDTO => ({
