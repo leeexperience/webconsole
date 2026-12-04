@@ -8,7 +8,7 @@ const FramedRoutes = ({ dnn }: { dnn: DnnConfiguration }) => {
     <TableBody>
       <TableRow>
         <TableCell style={{ width: "40%" }}>Framed Routes (IPv4)</TableCell>
-        <TableCell id="framed-routes">
+        <TableCell className="framed-routes">
           {routes.length === 0 ? "Not Set" : routes.map((m) => <div key={m}>{m}</div>)}
         </TableCell>
       </TableRow>

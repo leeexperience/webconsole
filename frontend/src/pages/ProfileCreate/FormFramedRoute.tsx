@@ -25,7 +25,7 @@ export default function FormFramedRoute({ snssaiIndex, dnn }: FormFramedRoutePro
       : (listErrors?.message ?? listErrors?.root?.message);
 
   return (
-    <Box sx={{ m: 2 }} id={`${dnn}-FramedRoutes`}>
+    <Box sx={{ m: 2 }} id={`framed-routes-${snssaiIndex}-${dnn}`}>
       <h4>Framed Routes (IPv4)</h4>
       <Typography variant="body2" color="text.secondary">
         Networks behind the UE (for example a LAN behind a CPE) that are routed through this PDU
