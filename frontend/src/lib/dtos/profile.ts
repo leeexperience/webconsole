@@ -300,7 +300,7 @@ class ProfileMapperImpl implements ProfileMapper {
                                 uplink: value.sessionAmbr?.uplink ?? "",
                                 downlink: value.sessionAmbr?.downlink ?? "",
                             },
-                            enableStaticIpv4Address: value.staticIpAddress?.length !== 0,
+                            enableStaticIpv4Address: (value.staticIpAddress?.length ?? 0) > 0,
                             flowRules: this.parseDnnFlowRules(s.singleNssai, key, profile),
                             upSecurity: value.upSecurity,
                             ipv4FrameRouteList: parseIpv4FrameRouteList(value.ipv4FrameRouteList),
