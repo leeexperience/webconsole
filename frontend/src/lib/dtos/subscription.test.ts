@@ -349,3 +349,13 @@ describe("SubscriptionDTO", ({ extend }) => {
     });
   });
 });
+
+test("a stored DNN without staticIpAddress loads with static IP disabled", ({ expect }) => {
+  // MongoDB omits the empty array, so the field is absent when read back.
+  const stored = defaultSubscription();
+  delete stored.SessionManagementSubscriptionData[0].dnnConfigurations!["internet"].staticIpAddress;
+  const dto = new SubscriptionMapperImpl(new FlowsMapperImpl()).mapFromSubscription(stored);
+  expect(dto.SnssaiConfigurations[0].dnnConfigurations["internet"].enableStaticIpv4Address).toBe(false);
+  const resaved = new SubscriptionMapperImpl(new FlowsMapperImpl()).mapFromDto(dto);
+  expect(resaved.SessionManagementSubscriptionData[0].dnnConfigurations!["internet"].staticIpAddress).toEqual([]);
+});
