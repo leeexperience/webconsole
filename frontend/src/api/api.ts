@@ -277,6 +277,31 @@ export interface DnnConfiguration {
      * @memberof DnnConfiguration
      */
     'upSecurity'?: UpSecurity;
+    /**
+     * 
+     * @type {Array<FrameRouteInfo>}
+     * @memberof DnnConfiguration
+     */
+    'ipv4FrameRouteList'?: Array<FrameRouteInfo>;
+}
+/**
+ * 
+ * @export
+ * @interface FrameRouteInfo
+ */
+export interface FrameRouteInfo {
+    /**
+     * 
+     * @type {string}
+     * @memberof FrameRouteInfo
+     */
+    'ipv4Mask'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FrameRouteInfo
+     */
+    'ipv6Prefix'?: string;
 }
 /**
  * 

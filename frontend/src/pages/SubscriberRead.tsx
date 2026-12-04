@@ -25,6 +25,7 @@ import {
 } from "@mui/material";
 import FlowRule from "./Component/FlowRule";
 import UpSecurity from "./Component/UpSecurity";
+import FramedRoutes from "./Component/FramedRoutes";
 import { toHex } from "../lib/utils";
 import ChargingCfg from "./Component/ChargingCfg";
 
@@ -326,6 +327,7 @@ export default function SubscriberRead() {
                             </TableCell>
                           </TableRow>
                         </TableBody>
+                        <FramedRoutes dnn={row.dnnConfigurations![dnn]} />
                       </Table>
                       {flowRule(dnn, row.singleNssai!)}
                       {upSecurity(row.dnnConfigurations![dnn])}

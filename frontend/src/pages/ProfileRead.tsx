@@ -24,6 +24,7 @@ import {
 import FlowRule from "./Component/FlowRule";
 import ChargingCfg from "./Component/ChargingCfg";
 import UpSecurity from "./Component/UpSecurity";
+import FramedRoutes from "./Component/FramedRoutes";
 
 export default function ProfileRead() {
   const { profileName } = useParams<{ profileName: string }>();
@@ -225,6 +226,7 @@ export default function ProfileRead() {
                             </TableCell>
                           </TableRow>
                         </TableBody>
+                        <FramedRoutes dnn={row.dnnConfigurations![dnn]} />
                       </Table>
                       {flowRule(dnn, row.singleNssai!)}
                       {upSecurity(row.dnnConfigurations![dnn])}

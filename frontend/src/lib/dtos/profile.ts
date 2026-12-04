@@ -11,6 +11,12 @@ import {
     Profile,
 } from "../../api"
 import { DEFAULT_5QI } from "../const";
+import {
+    buildIpv4FrameRouteList,
+    ipv4FrameRouteListDTOSchema,
+    parseIpv4FrameRouteList,
+    type FrameRouteDTO,
+} from "./framed-route";
 
 interface AmbrDTO {
     uplink: string;
@@ -73,6 +79,7 @@ interface DnnConfigurationDTO {
     staticIpv4Address?: string;
     flowRules: FlowRulesDTO[];
     upSecurity?: UpSecurityDTO;
+    ipv4FrameRouteList?: FrameRouteDTO[];
 }
 
 export const dnnConfigurationDTOSchema = z.object({
@@ -82,6 +89,7 @@ export const dnnConfigurationDTOSchema = z.object({
     staticIpv4Address: z.string().optional(),
     flowRules: z.array(flowRulesDTOSchema),
     upSecurity: upSecurityDTOSchema.optional(),
+    ipv4FrameRouteList: ipv4FrameRouteListDTOSchema,
 })
 
 interface SnssaiConfigurationDTO {
@@ -292,6 +300,7 @@ class ProfileMapperImpl implements ProfileMapper {
                             enableStaticIpv4Address: value.staticIpAddress?.length !== 0,
                             flowRules: this.parseDnnFlowRules(s.singleNssai, key, profile),
                             upSecurity: value.upSecurity,
+                            ipv4FrameRouteList: parseIpv4FrameRouteList(value.ipv4FrameRouteList),
                         } satisfies DnnConfigurationDTO,
                     ]),
                 ),
@@ -397,6 +406,7 @@ class ProfileMapperImpl implements ProfileMapper {
             sessionAmbr: this.buildSubscriberAmbr(data.sessionAmbr),
             staticIpAddress: data.enableStaticIpv4Address ? [{ ipv4Addr: data.staticIpv4Address }] : [],
             upSecurity: this.buildUpSecurity(data.upSecurity),
+            ipv4FrameRouteList: buildIpv4FrameRouteList(data.ipv4FrameRouteList),
         }
     }
 
@@ -436,6 +446,7 @@ export const defaultProfileDTO = (): ProfileDTO => ({
                         uplink: "1000 Mbps",
                         downlink: "1000 Mbps",
                     },
+                    ipv4FrameRouteList: [],
                     flowRules: [
                         {
                             filter: "1.1.1.1/32",
@@ -472,6 +483,7 @@ export const defaultProfileDTO = (): ProfileDTO => ({
                         uplink: "1000 Mbps",
                         downlink: "1000 Mbps",
                     },
+                    ipv4FrameRouteList: [],
                     flowRules: [
                         {
                             filter: "1.1.1.1/32",
@@ -516,6 +528,7 @@ export const defaultDnnConfig = (): DnnConfigurationDTO => ({
     staticIpv4Address: "",
     flowRules: [defaultFlowRule()],
     upSecurity: undefined,
+    ipv4FrameRouteList: [],
 });
 
 export const defaultFlowRule = (): FlowRulesDTO => ({
